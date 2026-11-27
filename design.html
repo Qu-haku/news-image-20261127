@@ -19,13 +19,24 @@
     margin: 0;
     width: 1024px;
     height: 1024px;
-    padding: 24px 28px;
+    padding: 24px 28px 0;
+    display: flex;
+    flex-direction: column;
     background: var(--paper);
     color: var(--ink);
     font-family: var(--serif);
   }
 
   h1, h2, p { margin: 0; }
+
+  body > header, .lead, .ticker { flex: none; }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
 
   .nameplate {
     height: 83px;
@@ -100,7 +111,8 @@
   }
 
   .stories {
-    height: 460px;
+    flex: 1;
+    min-height: 0;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(3, 1fr);
